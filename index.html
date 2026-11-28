@@ -101,7 +101,7 @@ input[type=range]{width:100%}
 .bar h2{font:600 15px/1.2 var(--serif);margin:0 8px 0 0}
 .key{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}
 .key i{width:12px;height:12px;border-radius:3px;display:inline-block}
-#traces{width:100%;height:clamp(520px,64vh,760px);display:block;border-radius:10px;background:var(--panel);border:1px solid var(--rule)}
+#traces{flex:1;min-width:0;height:clamp(520px,64vh,760px);display:block;border-radius:10px;background:var(--panel);border:1px solid var(--rule)}
 details.about{margin-top:20px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
 details.about summary{cursor:pointer;font:600 15px/1.2 var(--serif)}
 details.about h3{font:600 14px/1.2 var(--serif);margin:16px 0 6px}
@@ -226,9 +226,9 @@ h1 .t-sub{margin-top:24px}
 }
 .topleft{row-gap:10px}
 .topleft header p{margin:0;min-width:0}
-.topleft .keys{margin-right:1cm}
+.topleft .keys{margin-right:3px}   /* sit a few px inside the graph window's right edge */
 /* top-right stack: Other Projects button above the view tabs (tabs sit lower) */
-.topright{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-top:8px;margin-right:1cm}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:24px;margin-top:8px;margin-right:3px}
 .topright .viewtog{margin:0}
 .otherproj{font:600 12.5px var(--sans);color:#9a4e1e;background:rgba(224,137,79,0.18);border:1px solid #e0894f;border-radius:7px;padding:5px 12px;text-decoration:none;white-space:nowrap}
 .otherproj:hover{background:#e0894f;color:#fff;border-color:#e0894f}
@@ -307,7 +307,7 @@ body.exp-stage .stage{aspect-ratio:560/760}
       </span>
     </div>
   </div>
-  <p>Model built from data collected in real <a class="desc-link" href="https://isabellasmillie.github.io/research/hydra-learning/" target="_blank" rel="noopener">behavioral and calcium experiments (Smillie &amp; Yuste, 2026)</a></p>
+  <p>Model built from data collected in real <a class="desc-link" href="https://isabellasmillie.github.io/research/hydra-learning/" target="_blank" rel="noopener">behavioral and calcium experiments (Smillie &amp; Yuste, in preparation)</a></p>
 </header>
         <div class="bar">
     <div class="keys">

@@ -1271,7 +1271,7 @@ function drawExpCircuit(cxx, ox, oy, w, h, k, fR, fC, rateEst){
   // RP1 -> CB (left, orange, thickens with k)
   { const aR=Math.PI*0.72, aC=Math.PI*1.28;
     const [sx,sy]=P(cxc,ry,rR+GAP,aR), [ex,ey]=P(cxc,cy,rC+GAP,aC);
-    inhib(sx,sy,ex,ey,-rR*1.5,'rgba(224,137,79,0.95)',1.5+7.5*(k-0.2)/2.0,1.0); }
+    inhib(sx,sy,ex,ey,-rR*1.5,'rgba(224,137,79,0.95)',2.0+10.0*Math.pow((k-0.2)/2.0,0.7),1.0); }
   // CB -> RP1 (right, blue, thin & constant)
   { const aC=-Math.PI*0.28, aR=Math.PI*0.28;
     const [sx,sy]=P(cxc,cy,rC+GAP,aC), [ex,ey]=P(cxc,ry,rR+GAP,aR);

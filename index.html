@@ -203,7 +203,7 @@ h1 .t-sub{display:block;font-size:26px;line-height:1.15;margin-top:6px;font-weig
 .titlerow .viewtog{margin-top:clamp(6px,1.8vw,24px)}
 .titlerow{column-gap:64px}
 .topleft header p{max-width:none}
-@media (min-width:1300px){ .topleft header p{white-space:nowrap} }
+/* no nowrap here: the subtitle shares its grid row with the graph key, so it must be free to wrap */
 h1 .t-main,h1 .t-sub{padding-left:20px}
 h1 .t-sub{margin-top:24px}
 .topleft .bar{justify-content:flex-end}
@@ -274,6 +274,12 @@ input.asym-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 input.asym-slider::-moz-range-track{background:transparent}
 .asym-card .row{margin-top:10px}
 .controls:not(.exp) #asym-play{display:none}   /* sweep button is Experiment-mode only */
+.controls.exp .cb>.card{align-self:stretch}   /* Playback and Display share a grid row: match their heights */
+/* Display stretches to Playback's height; centre its toggles between the heading and the panel edge.
+   Uses the id because #card-display sets its own padding and would otherwise win on specificity. */
+.controls.exp #card-display{display:flex;flex-direction:column;padding-bottom:0}
+.controls.exp #card-display h2{margin-bottom:0}
+.controls.exp #card-display .dsp-row{margin-top:auto;margin-bottom:auto}
 
 .chip[data-on=true].co{border-color:#cfe3dc;color:#f1f8f5;background:rgba(255,255,255,.18)}
 .chips{flex-wrap:wrap}
@@ -474,7 +480,7 @@ body.exp-stage .stage{aspect-ratio:560/760}
     </section>
     <section class="card asym-card">
       <h2>Circuit asymmetry</h2>
-      <div class="sl"><label for="sl-asym">RP1 → CB inhibition ratio</label><input id="sl-asym" class="asym-slider" type="range" min="0.2" max="2.2" step="0.05" value="1"><output id="val-asym">1.16</output></div>
+      <div class="sl"><label for="sl-asym">RP1 → CB inhibition ratio</label><input id="sl-asym" class="asym-slider" type="range" min="0.2" max="2.2" step="0.001" value="1"><output id="val-asym">1.16</output></div>
       <div class="row"><button id="asym-reset">Reset to baseline</button><button id="asym-play">Play experiment</button></div>
     </section>
     </div>
